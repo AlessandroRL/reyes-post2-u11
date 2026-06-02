@@ -2,18 +2,33 @@ package com.reyes.post2.tallercc.service;
 
 import com.reyes.post2.tallercc.TallerCcApplication;
 import com.reyes.post2.tallercc.model.Pedido;
+import com.reyes.post2.tallercc.strategy.EstrategiaEnvio;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(classes = TallerCcApplication.class)
 class EnvioServiceTest {
 
     @Autowired
     private EnvioService service;
+
+    @Autowired
+    private Map<String, EstrategiaEnvio> estrategias;
+
+    @Test
+    void lasEstrategiasDeEnvio_debenRegistrarsePorNombreEnSpring() {
+        assertTrue(estrategias.containsKey("ESTANDAR"));
+        assertTrue(estrategias.containsKey("EXPRESS"));
+        assertTrue(estrategias.containsKey("MISMO_DIA"));
+        assertTrue(estrategias.containsKey("GRATIS"));
+    }
 
     @Test
     void calcularEnvio_estandar_conTotalAlto_debeSerGratis() {
